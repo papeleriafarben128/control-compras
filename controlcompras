@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Compras – Papelería Farben 128</title>
+  <style>
+    /* ===== ESTILOS BASE ===== */
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding-top: 60px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      max-width: 1200px;
+      width: 95%;
+    }
+
+    /* ===== ENCABEZADO ===== */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #111;
+      border-radius: 16px;
+      padding: 15px 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 10px rgba(255, 215, 0, 0.2);
+    }
+    .logo {
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: #d4af37;
+    }
+    .subtitle {
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+    .date {
+      color: #d4af37;
+      font-weight: 500;
+    }
+
+    /* ===== PANEL PRINCIPAL ===== */
+    .main-panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+    @media (max-width: 768px) {
+      .main-panels {
+        grid-template-columns: 1fr;
+      }
+      .header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+    }
+
+    /* ===== FORMULARIO Y PANEL ===== */
+    .panel {
+      background: #1a1a1a;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.1);
+    }
+    .panel h2 {
+      color: #d4af37;
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      background: #111;
+      color: #fff;
+      margin-top: 5px;
+    }
+    textarea {
+      resize: none;
+      height: 60px;
+    }
+    button {
+      background-color: #d4af37;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 15px;
+      font-weight: 600;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e3c45c;
+    }
+
+    /* ===== TARJETAS KPI ===== */
+    .kpi {
+      display: flex;
+      gap: 15px;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      flex: 1;
+      background: #222;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
+    }
+    .kpi-card h2 {
+      color: #d4af37;
+      margin: 0;
+    }
+    .kpi-card p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* ===== TABLA ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #333;
+      text-align: left;
+    }
+    tr:hover {
+      background-color: rgba(255, 215, 0, 0.05);
+    }
+    tr.alerta {
+      background-color: rgba(255, 215, 0, 0.1);
+    }
+    .acciones button {
+      background: #d4af37;
+      color: #000;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 8px;
+      margin-right: 5px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* ===== BOTÓN EXPORTAR ===== */
+    .exportar {
+      margin-top: 15px;
+      background: transparent;
+      border: 1px solid #d4af37;
+      color: #d4af37;
+    }
+    .exportar:hover {
+      background: #d4af37;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ENCABEZADO -->
+    <header class="header">
+      <div>
+        <div class="logo">🗂️ Control de Compras</div>
+        <div class="subtitle">Papelería Farben 128</div>
+      </div>
+      <div class="date" id="fecha"></div>
+    </header>
+
+    <!-- PANEL PRINCIPAL -->
+    <div class="main-panels">
+      <!-- FORMULARIO -->
+      <div class="panel">
+        <h2>Registrar nueva compra</h2>
+        <label>Valor de la compra (COP)</label>
+        <input type="number" id="valor" placeholder="Ej. 25000" />
+        <label>Proveedor</label>
+        <input type="text" id="proveedor" placeholder="Ej. Office Depot" />
+        <label>Descripción</label>
+        <textarea id="descripcion" placeholder="Detalles del producto o compra"></textarea>
+        <label>Fecha de compra</label>
+        <input type="date" id="fechaCompra" />
+        <label>Fecha de llegada</label>
+        <input type="date" id="fechaLlegada" />
+        <label>Responsable</label>
+        <input type="text" id="responsable" placeholder="Ej. Andrea" />
+        <button onclick="registrarCompra()">Registrar compra</button>
+      </div>
+
+      <!-- RESUMEN -->
+      <div class="panel">
+        <h2>Resumen semanal</h2>
+        <div class="kpi">
+          <div class="kpi-card">
+            <h2 id="numCompras">0</h2>
+            <p>Compras esta semana</p>
+          </div>
+          <div class="kpi-card">
+            <h2 id="totalAcumulado">$0</h2>
+            <p>Total acumulado</p>
+          </div>
+        </div>
+        <button class="exportar" onclick="exportarCSV()">📄 Exportar resumen semanal</button>
+
+        <table id="tablaCompras">
+          <thead>
+            <tr>
+              <th>Valor</th>
+              <th>Proveedor</th>
+              <th>Descripción</th>
+              <th>Fecha compra</th>
+              <th>Fecha llegada</th>
+              <th>Responsable</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== FECHA ACTUAL =====
+    const fecha = new Date();
+    const opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById("fecha").innerText = fecha.toLocaleDateString('es-ES', opciones);
+
+    // ===== CARGAR DATOS LOCALSTORAGE =====
+    let compras = JSON.parse(localStorage.getItem("compras")) || [];
+    actualizarTabla();
+
+    // ===== REGISTRAR COMPRA =====
+    function registrarCompra() {
+      const valor = document.getElementById("valor").value;
+      const proveedor = document.getElementById("proveedor").value;
+      const descripcion = document.getElementById("descripcion").value;
+      const fechaCompra = document.getElementById("fechaCompra").value;
+      const fechaLlegada = document.getElementById("fechaLlegada").value;
+      const responsable = document.getElementById("responsable").value;
+
+      if (!valor || !proveedor || !fechaCompra) {
+        alert("Por favor completa los campos obligatorios.");
+        return;
+      }
+
+      compras.push({ valor, proveedor, descripcion, fechaCompra, fechaLlegada, responsable });
+      localStorage.setItem("compras", JSON.stringify(compras));
+      limpiarFormulario();
+      actualizarTabla();
+    }
+
+    function limpiarFormulario() {
+      document.getElementById("valor").value = "";
+      document.getElementById("proveedor").value = "";
+      document.getElementById("descripcion").value = "";
+      document.getElementById("fechaCompra").value = "";
+      document.getElementById("fechaLlegada").value = "";
+      document.getElementById("responsable").value = "";
+    }
+
+    // ===== ACTUALIZAR TABLA =====
+    function actualizarTabla() {
+      const tbody = document.querySelector("#tablaCompras tbody");
+      tbody.innerHTML = "";
+
+      let totalSemana = 0;
+      let comprasSemana = 0;
+
+      const hoy = new Date();
+      const semanaInicio = new Date(hoy);
+      semanaInicio.setDate(hoy.getDate() - hoy.getDay());
+
+      compras.forEach((c, i) => {
+        const fila = document.createElement("tr");
+
+        // Resaltado si la fecha de llegada está próxima
+        if (c.fechaLlegada) {
+          const llegada = new Date(c.fechaLlegada);
+          const diff = (llegada - hoy) / (1000 * 60 * 60 * 24);
+          if (diff <= 2 && diff >= 0) fila.classList.add("alerta");
+        }
+
+        fila.innerHTML = `
+          <td>$${parseInt(c.valor).toLocaleString()}</td>
+          <td>${c.proveedor}</td>
+          <td>${c.descripcion}</td>
+          <td>${c.fechaCompra}</td>
+          <td>${c.fechaLlegada || ""}</td>
+          <td>${c.responsable}</td>
+          <td class="acciones">
+            <button onclick="eliminarCompra(${i})">🗑️</button>
+          </td>
+        `;
+        tbody.appendChild(fila);
+
+        const fechaCompra = new Date(c.fechaCompra);
+        if (fechaCompra >= semanaInicio && fechaCompra <= hoy) {
+          totalSemana += parseFloat(c.valor);
+          comprasSemana++;
+        }
+      });
+
+      document.getElementById("numCompras").innerText = comprasSemana;
+      document.getElementById("totalAcumulado").innerText = "$" + totalSemana.toLocaleString();
+    }
+
+    // ===== ELIMINAR COMPRA =====
+    function eliminarCompra(index) {
+      if (confirm("¿Eliminar esta compra?")) {
+        compras.splice(index, 1);
+        localStorage.setItem("compras", JSON.stringify(compras));
+        actualizarTabla();
+      }
+    }
+
+    // ===== EXPORTAR CSV =====
+    function exportarCSV() {
+      let csv = "Valor,Proveedor,Descripción,Fecha compra,Fecha llegada,Responsable\n";
+      compras.forEach(c => {
+        csv += `${c.valor},${c.proveedor},${c.descripcion},${c.fechaCompra},${c.fechaLlegada},${c.responsable}\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "compras_farben128.csv";
+      a.click();
+    }
+  </script>
+</body>
+</html>
